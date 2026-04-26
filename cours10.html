@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECOS — Hypercalcémies</title>
+  
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0d0f17;
+    --surface: #161922;
+    --surface2: #1e2230;
+    --border: #2a2f42;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --accent: #4fc3f7;
+    
+    --red: #ff4d6d;
+    --orange: #ff9f43;
+    --yellow: #ffd166;
+    --green: #06d6a0;
+    --blue: #4fc3f7;
+    --purple: #b388ff;
+    --dark: #8892a4;
+    --light: #cfd8e3;
+    --teal: #26c6da;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  .topnav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .topnav .brand {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .topnav .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+  .topnav .nav-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .topnav .nav-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 56px 32px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(79,195,247,0.1);
+    border: 1px solid rgba(79,195,247,0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .section-card:hover { border-color: var(--border); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .section-header:hover { background: var(--surface2); }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .toggle-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle-btn:hover { background: var(--border); color: var(--text); }
+
+  .section-body {
+    padding: 0 24px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Color variants */
+  .s-red .section-header { border-left: 4px solid var(--red); }
+  .s-red .section-icon { background: rgba(255,77,109,0.15); color: var(--red); }
+  .s-red .section-title { color: #ffa0b2; }
+
+  .s-orange .section-header { border-left: 4px solid var(--orange); }
+  .s-orange .section-icon { background: rgba(255,159,67,0.15); color: var(--orange); }
+  .s-orange .section-title { color: #ffbe7a; }
+
+  .s-yellow .section-header { border-left: 4px solid var(--yellow); }
+  .s-yellow .section-icon { background: rgba(255,209,102,0.15); color: var(--yellow); }
+  .s-yellow .section-title { color: #ffe08a; }
+
+  .s-green .section-header { border-left: 4px solid var(--green); }
+  .s-green .section-icon { background: rgba(6,214,160,0.15); color: var(--green); }
+  .s-green .section-title { color: #6eecd6; }
+
+  .s-blue .section-header { border-left: 4px solid var(--blue); }
+  .s-blue .section-icon { background: rgba(79,195,247,0.15); color: var(--blue); }
+  .s-blue .section-title { color: #8bd5f8; }
+
+  .s-purple .section-header { border-left: 4px solid var(--purple); }
+  .s-purple .section-icon { background: rgba(179,136,255,0.15); color: var(--purple); }
+  .s-purple .section-title { color: #c9b3ff; }
+
+  .s-dark .section-header { border-left: 4px solid var(--dark); }
+  .s-dark .section-icon { background: rgba(136,146,164,0.15); color: var(--dark); }
+  .s-dark .section-title { color: #adb5c4; }
+
+  .s-warning .section-header { border-left: 4px solid #ff6b35; }
+  .s-warning .section-icon { background: rgba(255,107,53,0.15); color: #ff6b35; }
+  .s-warning .section-title { color: #ff9d7a; }
+
+  .s-teal .section-header { border-left: 4px solid var(--teal); }
+  .s-teal .section-icon { background: rgba(38,198,218,0.15); color: var(--teal); }
+  .s-teal .section-title { color: #7ad9e4; }
+
+  /* CONTENT ELEMENTS */
+  .vignette {
+    background: linear-gradient(135deg, rgba(255,77,109,0.08), rgba(255,77,109,0.02));
+    border: 1px solid rgba(255,77,109,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    font-style: italic;
+    color: #ffc5ce;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  ul.checklist { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  ul.checklist li {
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  ul.checklist li::before {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  ul.checklist li.urgent::before { content: "⚠"; color: var(--red); }
+  ul.checklist li.key::before { content: "★"; color: var(--yellow); }
+  ul.checklist li.good::before { content: "✓"; color: var(--green); }
+
+  .sub-section {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .sub-section h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* GRILLE TABLE */
+  .grille-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .grille-table th {
+    background: rgba(38,198,218,0.15);
+    color: var(--teal);
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+  }
+  .grille-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .grille-table tr:last-child td { border-bottom: none; }
+  .grille-table tr:hover td { background: var(--surface2); }
+  .grille-table td:last-child {
+    text-align: center;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    color: var(--teal);
+  }
+  .grille-total {
+    margin-top: 12px;
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .grille-total span { color: var(--muted); font-size: 0.85rem; font-weight: 400; margin-right: 8px; }
+
+  /* DIAG CARDS */
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .diag-card {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .diag-card.primary { background: rgba(179,136,255,0.12); border: 1px solid rgba(179,136,255,0.3); }
+  .diag-card.differential { background: rgba(136,146,164,0.1); border: 1px solid var(--border); }
+  .diag-card h5 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; color: var(--muted); }
+  .diag-card.primary h5 { color: var(--purple); }
+
+  /* PIEGE ITEM */
+  .piege-item {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(255,107,53,0.07);
+    border: 1px solid rgba(255,107,53,0.2);
+    font-size: 0.9rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .piege-item::before { content: "⚡"; flex-shrink: 0; }
+
+  /* URGENT BOX */
+  .urgent-box {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255,77,109,0.08);
+    border: 1px solid rgba(255,77,109,0.25);
+  }
+  .urgent-box h5 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); margin-bottom: 8px; }
+
+  /* INDEX CARDS */
+  .index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
+  .index-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+  .index-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--card-color, var(--accent)), transparent);
+    transition: opacity 0.2s;
+  }
+  .index-card:hover {
+    border-color: var(--card-color, var(--accent));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .index-card .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .index-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .index-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .index-card .arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .index-card:hover .arrow { transform: translate(4px,-4px); color: var(--card-color, var(--accent)); }
+
+  /* Expand/Collapse */
+  .collapsed .section-body { display: none; }
+  .expand-icon { transition: transform 0.3s; }
+  .expanded .expand-icon { transform: rotate(180deg); }
+
+  /* Footer */
+  footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.78rem; border-top: 1px solid var(--border); }
+
+  /* Responsive */
+  @media(max-width: 640px) {
+    .topnav { padding: 12px 16px; }
+    .hero, .content { padding-left: 16px; padding-right: 16px; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .topnav .nav-links a { padding: 5px 10px; }
+  }
+</style>
+
+</head>
+<body>
+  
+    <div class="topnav">
+      <a href="index.html" class="brand">🏥 ECOS Médecine Interne</a>
+      <div class="nav-links">
+        <a href="cours9.html">← Cours 9</a>
+        <a href="index.html">📋 Index</a>
+        <a href="cours11.html">Cours 11 →</a>
+      </div>
+    </div>
+  <div class="hero">
+    <div class="badge">Cours 10 · Métabolisme</div>
+    <h1>Hypercalcémies</h1>
+    <p>Calcémie > 2,6 mmol/L. Deux étiologies dominantes : hyperparathyroïdie primaire (ambulatoire) et hypercalcémie maligne (hospitalisé). Crise hypercalcémique = urgence.</p>
+    <div style="display:flex;gap:8px;">
+      <button onclick="toggleAll(true)" style="background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-family:Sora,sans-serif;">Tout afficher</button>
+      <button onclick="toggleAll(false)" style="background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:8px;cursor:pointer;font-size:0.8rem;font-family:Sora,sans-serif;">Tout masquer</button>
+    </div>
+  </div>
+  <div class="content">
+    
+    <div class="section-card s-red expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">🏥</div>
+          Situation type ECOS
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <div class="vignette">Mme L., 58 ans, hospitalisée pour bilan d'un amaigrissement de 8 kg en 3 mois, fatigue intense et constipation rebelle. Calcémie à 3,1 mmol/L (N < 2,6). Elle est connue pour une lithiase rénale bilatérale récidivante. Pas de médicaments à base de calcium. Bilan : phosphorémie basse, PTH élevée, calciurie augmentée.</div>
+      </div>
+    </div>
+
+    <div class="section-card s-orange expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">💬</div>
+          Interrogatoire ciblé
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <ul class="checklist">
+    <li class="key">Symptômes classiques ("stones, bones, groans, moans") : lithiase, douleurs osseuses, douleurs abdominales, troubles psy</li>
+    <li>Polyurie, polydipsie (diabète insipide néphrogénique)</li>
+    <li>Constipation, nausées, vomissements</li>
+    <li>Asthénie physique et psychique</li>
+    <li class="urgent">AEG (éliminer néoplasie)</li>
+    <li>Médicaments : vitamine D, calcium, thiazidiques, lithium, digitaliques</li>
+    <li>Antécédents : sarcoïdose, néoplasie connue, myélome</li>
+    <li>Immobilisation prolongée</li>
+    </ul>
+      </div>
+    </div>
+
+    <div class="section-card s-yellow expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">🩺</div>
+          Examen clinique
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <ul class="checklist">
+    <li>État neurologique : confusion, torpeur, coma (hypercalcémie sévère)</li>
+    <li>ECG : raccourcissement QT (caractéristique)</li>
+    <li>Recherche signes de néoplasie (ganglions, masses, TP)</li>
+    <li>Palpation thyroïde/parathyroïdes (adénome ?)</li>
+    <li>Hydratation, diurèse</li>
+    </ul>
+      </div>
+    </div>
+
+    <div class="section-card s-green expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">🔬</div>
+          Examens complémentaires
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <div class="sub-section"><h4>Bilan phosphocalcique</h4>
+    <ul class="checklist">
+    <li class="key">Calcémie corrigée (si albumine anormale : +0,02 × [40-albumine])</li>
+    <li class="key">Calcémie ionisée, phosphorémie, albuminémie</li>
+    <li class="key">PTH intacte (1ère intention)</li>
+    <li>Calciurie des 24h</li>
+    <li>25-OH-vitamine D, 1,25(OH)2D3 (si PTH basse)</li>
+    </ul></div>
+    <div class="sub-section"><h4>Bilan orienté étiologique</h4>
+    <ul class="checklist">
+    <li>PTH-rp (hypercalcémie humorale paranéoplasique)</li>
+    <li>EPS (myélome), NFS (hémopathie)</li>
+    <li>Radio thorax, scanner TAP (néoplasie, sarcoïdose)</li>
+    <li>Scintigraphie parathyroïdienne (adénome parathyroïdien)</li>
+    </ul></div>
+      </div>
+    </div>
+
+    <div class="section-card s-blue expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">📊</div>
+          Résultats attendus — Hyperparathyroïdie primaire
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <ul class="checklist">
+    <li class="key">Hypercalcémie modérée + Hypophosphorémie + Hypercalciurie</li>
+    <li class="key">PTH intacte élevée (inappropriée pour la calcémie)</li>
+    <li>Acidose hyperchlorémique (≠ autres causes = alcalose)</li>
+    <li>Radio : résorption sous-périostée houppes phalangiennes (sucre d'orge sucé)</li>
+    </ul>
+      </div>
+    </div>
+
+    <div class="section-card s-purple expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">🎯</div>
+          Diagnostic étiologique
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <div class="diag-grid">
+    <div class="diag-card primary"><h5>2 causes majeures</h5>
+    <strong>HPT primaire</strong> (35%) : PTH↑, Phospho↓, Calciurie↑<br>
+    <strong>Hypercalcémie maligne</strong> (55%) : AEG + PTH↓ + PTH-rp↑</div>
+    <div class="diag-card differential"><h5>Autres causes</h5>
+    Sarcoïdose · Médicaments (vit D, thiazidiques) · Immobilisation · Myélome · Hyperthyroïdie</div>
+    </div>
+      </div>
+    </div>
+
+    <div class="section-card s-dark expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">💊</div>
+          Conduite à tenir
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <div class="urgent-box"><h5>🚨 Crise hypercalcémique (Ca++ > 3,5 mmol/L)</h5>
+    <ul class="checklist">
+    <li class="urgent">Réhydratation IV : 2-3L sérum salé/j + surveillance hémodynamique</li>
+    <li class="urgent">Furosémide (2ème intention après réhydratation)</li>
+    <li class="urgent">Biphosphonates IV (pamidronate, zolédronate) — antiostéoclastiques</li>
+    <li class="urgent">Calcitonine : effet rapide mais bref, résistance</li>
+    </ul></div>
+    <div class="sub-section"><h4>Traitement étiologique</h4>
+    <ul class="checklist">
+    <li>HPT primaire symptomatique → chirurgie parathyroïdienne</li>
+    <li>Sarcoïdose → corticothérapie</li>
+    <li>Arrêter médicaments hypercalcémiants (vitamine D, thiazidiques)</li>
+    </ul></div>
+      </div>
+    </div>
+
+    <div class="section-card s-warning expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">⚠️</div>
+          Pièges ECOS
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        <div class="piege-item">Oublier de corriger la calcémie selon l'albuminémie (fausse hypercalcémie possible)</div>
+    <div class="piege-item">Utiliser des digitaliques dans une hypercalcémie sévère (risque d'arythmie mortelle)</div>
+    <div class="piege-item">Ne pas évoquer le myélome devant une hypercalcémie + douleurs osseuses + VS élevée</div>
+    <div class="piege-item">Donner du furosémide avant réhydratation = FAUTE (aggrave la déshydratation)</div>
+      </div>
+    </div>
+
+    <div class="section-card s-teal expanded">
+      <div class="section-header" onclick="toggleSection(this)">
+        <div class="section-title">
+          <div class="section-icon">📋</div>
+          Grille d'évaluation ECOS
+        </div>
+        <button class="toggle-btn" onclick="toggleSection(this.parentElement.parentElement)"><span class="expand-icon">▴</span></button>
+      </div>
+      <div class="section-body">
+        
+    <table class="grille-table">
+      <thead><tr><th>Item évalué</th><th>Points</th></tr></thead>
+      <tbody><tr><td>Interrogatoire : symptômes + médicaments + contexte néoplasique</td><td>3</td></tr><tr><td>ECG (raccourcissement QT) + examen neurologique</td><td>3</td></tr><tr><td>Bilan : PTH + calcémie corrigée + phosphorémie + calciurie</td><td>4</td></tr><tr><td>Démarche diagnostique étiologique argumentée</td><td>3</td></tr><tr><td>Traitement urgence (réhydratation → furosémide → bisphosphonates)</td><td>4</td></tr><tr><td>Traitement étiologique correct</td><td>3</td></tr></tbody>
+    </table>
+    <div class="grille-total"><span>Score total</span>20/20</div>
+      </div>
+    </div>
+  </div>
+  <footer>Station ECOS · Médecine Interne · Cours 10/17</footer>
+  
+<script>
+function toggleSection(el) {
+  const card = el.closest('.section-card');
+  card.classList.toggle('collapsed');
+  card.classList.toggle('expanded');
+  const icon = card.querySelector('.expand-icon');
+  icon.textContent = card.classList.contains('collapsed') ? '▾' : '▴';
+}
+function toggleAll(expand) {
+  document.querySelectorAll('.section-card').forEach(c => {
+    if(expand) { c.classList.remove('collapsed'); c.classList.add('expanded'); c.querySelector('.expand-icon').textContent = '▴'; }
+    else { c.classList.add('collapsed'); c.classList.remove('expanded'); c.querySelector('.expand-icon').textContent = '▾'; }
+  });
+}
+document.querySelectorAll('.section-card').forEach(c => c.classList.add('expanded'));
+document.querySelectorAll('.expand-icon').forEach(i => i.textContent = '▴');
+</script>
+
+</body>
+</html>

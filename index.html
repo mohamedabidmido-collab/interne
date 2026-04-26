@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECOS — Médecine Interne — Index</title>
+  
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #0d0f17;
+    --surface: #161922;
+    --surface2: #1e2230;
+    --border: #2a2f42;
+    --text: #e8eaf0;
+    --muted: #8892a4;
+    --accent: #4fc3f7;
+    
+    --red: #ff4d6d;
+    --orange: #ff9f43;
+    --yellow: #ffd166;
+    --green: #06d6a0;
+    --blue: #4fc3f7;
+    --purple: #b388ff;
+    --dark: #8892a4;
+    --light: #cfd8e3;
+    --teal: #26c6da;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  .topnav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+  .topnav .brand {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .topnav .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+  .topnav .nav-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .topnav .nav-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 56px 32px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(79,195,247,0.1);
+    border: 1px solid rgba(79,195,247,0.3);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* SECTION CARDS */
+  .section-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.2s;
+  }
+  .section-card:hover { border-color: var(--border); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+  .section-header:hover { background: var(--surface2); }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .toggle-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle-btn:hover { background: var(--border); color: var(--text); }
+
+  .section-body {
+    padding: 0 24px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Color variants */
+  .s-red .section-header { border-left: 4px solid var(--red); }
+  .s-red .section-icon { background: rgba(255,77,109,0.15); color: var(--red); }
+  .s-red .section-title { color: #ffa0b2; }
+
+  .s-orange .section-header { border-left: 4px solid var(--orange); }
+  .s-orange .section-icon { background: rgba(255,159,67,0.15); color: var(--orange); }
+  .s-orange .section-title { color: #ffbe7a; }
+
+  .s-yellow .section-header { border-left: 4px solid var(--yellow); }
+  .s-yellow .section-icon { background: rgba(255,209,102,0.15); color: var(--yellow); }
+  .s-yellow .section-title { color: #ffe08a; }
+
+  .s-green .section-header { border-left: 4px solid var(--green); }
+  .s-green .section-icon { background: rgba(6,214,160,0.15); color: var(--green); }
+  .s-green .section-title { color: #6eecd6; }
+
+  .s-blue .section-header { border-left: 4px solid var(--blue); }
+  .s-blue .section-icon { background: rgba(79,195,247,0.15); color: var(--blue); }
+  .s-blue .section-title { color: #8bd5f8; }
+
+  .s-purple .section-header { border-left: 4px solid var(--purple); }
+  .s-purple .section-icon { background: rgba(179,136,255,0.15); color: var(--purple); }
+  .s-purple .section-title { color: #c9b3ff; }
+
+  .s-dark .section-header { border-left: 4px solid var(--dark); }
+  .s-dark .section-icon { background: rgba(136,146,164,0.15); color: var(--dark); }
+  .s-dark .section-title { color: #adb5c4; }
+
+  .s-warning .section-header { border-left: 4px solid #ff6b35; }
+  .s-warning .section-icon { background: rgba(255,107,53,0.15); color: #ff6b35; }
+  .s-warning .section-title { color: #ff9d7a; }
+
+  .s-teal .section-header { border-left: 4px solid var(--teal); }
+  .s-teal .section-icon { background: rgba(38,198,218,0.15); color: var(--teal); }
+  .s-teal .section-title { color: #7ad9e4; }
+
+  /* CONTENT ELEMENTS */
+  .vignette {
+    background: linear-gradient(135deg, rgba(255,77,109,0.08), rgba(255,77,109,0.02));
+    border: 1px solid rgba(255,77,109,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+    font-style: italic;
+    color: #ffc5ce;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  ul.checklist { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  ul.checklist li {
+    padding: 10px 14px;
+    background: var(--surface2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  ul.checklist li::before {
+    content: "▸";
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  ul.checklist li.urgent::before { content: "⚠"; color: var(--red); }
+  ul.checklist li.key::before { content: "★"; color: var(--yellow); }
+  ul.checklist li.good::before { content: "✓"; color: var(--green); }
+
+  .sub-section {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--surface2);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .sub-section h4 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* GRILLE TABLE */
+  .grille-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 0.88rem;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .grille-table th {
+    background: rgba(38,198,218,0.15);
+    color: var(--teal);
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+  }
+  .grille-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .grille-table tr:last-child td { border-bottom: none; }
+  .grille-table tr:hover td { background: var(--surface2); }
+  .grille-table td:last-child {
+    text-align: center;
+    font-weight: 700;
+    font-family: 'DM Mono', monospace;
+    color: var(--teal);
+  }
+  .grille-total {
+    margin-top: 12px;
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .grille-total span { color: var(--muted); font-size: 0.85rem; font-weight: 400; margin-right: 8px; }
+
+  /* DIAG CARDS */
+  .diag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .diag-card {
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+  .diag-card.primary { background: rgba(179,136,255,0.12); border: 1px solid rgba(179,136,255,0.3); }
+  .diag-card.differential { background: rgba(136,146,164,0.1); border: 1px solid var(--border); }
+  .diag-card h5 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; color: var(--muted); }
+  .diag-card.primary h5 { color: var(--purple); }
+
+  /* PIEGE ITEM */
+  .piege-item {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(255,107,53,0.07);
+    border: 1px solid rgba(255,107,53,0.2);
+    font-size: 0.9rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .piege-item::before { content: "⚡"; flex-shrink: 0; }
+
+  /* URGENT BOX */
+  .urgent-box {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    background: rgba(255,77,109,0.08);
+    border: 1px solid rgba(255,77,109,0.25);
+  }
+  .urgent-box h5 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red); margin-bottom: 8px; }
+
+  /* INDEX CARDS */
+  .index-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-top: 32px; }
+  .index-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+  .index-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--card-color, var(--accent)), transparent);
+    transition: opacity 0.2s;
+  }
+  .index-card:hover {
+    border-color: var(--card-color, var(--accent));
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .index-card .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .index-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .index-card p {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .index-card .arrow {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .index-card:hover .arrow { transform: translate(4px,-4px); color: var(--card-color, var(--accent)); }
+
+  /* Expand/Collapse */
+  .collapsed .section-body { display: none; }
+  .expand-icon { transition: transform 0.3s; }
+  .expanded .expand-icon { transform: rotate(180deg); }
+
+  /* Footer */
+  footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.78rem; border-top: 1px solid var(--border); }
+
+  /* Responsive */
+  @media(max-width: 640px) {
+    .topnav { padding: 12px 16px; }
+    .hero, .content { padding-left: 16px; padding-right: 16px; }
+    .diag-grid { grid-template-columns: 1fr; }
+    .topnav .nav-links a { padding: 5px 10px; }
+  }
+</style>
+
+  <style>
+    .stats { display: flex; gap: 20px; margin-bottom: 32px; flex-wrap: wrap; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 24px; text-align: center; }
+    .stat-card .val { font-size: 2rem; font-weight: 700; color: var(--accent); font-family: 'DM Mono', monospace; }
+    .stat-card .lbl { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  </style>
+</head>
+<body>
+  <div class="topnav">
+    <a href="index.html" class="brand">🏥 ECOS Médecine Interne</a>
+    <div class="nav-links">
+      <a href="cours1.html">▶ Commencer</a>
+    </div>
+  </div>
+  <div class="hero">
+    <div class="badge">Station ECOS · Médecine Interne</div>
+    <h1>Outil d'Entraînement ECOS</h1>
+    <p>Simulez des stations ECOS de 5 à 7 minutes. Chaque cours inclut une vignette clinique, un guide d'interrogatoire, un examen clinique structuré, des examens complémentaires, les pièges à éviter et une grille d'évaluation sur 20.</p>
+    <div class="stats">
+      <div class="stat-card"><div class="val">17</div><div class="lbl">Cours</div></div>
+      <div class="stat-card"><div class="val">17</div><div class="lbl">Stations ECOS</div></div>
+      <div class="stat-card"><div class="val">17</div><div class="lbl">Grilles /20</div></div>
+      <div class="stat-card"><div class="val">136</div><div class="lbl">Pièges ECOS</div></div>
+    </div>
+  </div>
+  <div class="content">
+    <div style="margin-bottom:16px;">
+      <span style="font-size:0.8rem;color:var(--muted);">📚 Cliquez sur un cours pour commencer la simulation ECOS</span>
+    </div>
+    <div class="index-grid">
+      
+    <a href="cours1.html" class="index-card" style="--card-color:#ff4d6d;">
+      <div class="num">Cours 01</div>
+      <h3>Dermatomyosites & Polymyosites</h3>
+      <p>Myopathies inflammatoires primitives</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours2.html" class="index-card" style="--card-color:#ff9f43;">
+      <div class="num">Cours 02</div>
+      <h3>Lupus Érythémateux Systémique</h3>
+      <p>Connectivite auto-immune systémique</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours3.html" class="index-card" style="--card-color:#ffd166;">
+      <div class="num">Cours 03</div>
+      <h3>Syndrome de Sjögren</h3>
+      <p>Exocrinopathie auto-immune</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours4.html" class="index-card" style="--card-color:#06d6a0;">
+      <div class="num">Cours 04</div>
+      <h3>Syndrome de Sharp</h3>
+      <p>Connectivite mixte (MCTD)</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours5.html" class="index-card" style="--card-color:#4fc3f7;">
+      <div class="num">Cours 05</div>
+      <h3>Maladie de Still de l'Adulte</h3>
+      <p>Maladie systémique auto-inflammatoire rare</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours6.html" class="index-card" style="--card-color:#b388ff;">
+      <div class="num">Cours 06</div>
+      <h3>Artérite à Cellules Géantes (Horton)</h3>
+      <p>Vascularite des grands vaisseaux — Sujet âgé</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours7.html" class="index-card" style="--card-color:#ff6b35;">
+      <div class="num">Cours 07</div>
+      <h3>Artérite de Takayasu</h3>
+      <p>Aorto-artérite de la femme jeune</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours8.html" class="index-card" style="--card-color:#26c6da;">
+      <div class="num">Cours 08</div>
+      <h3>Granulomatose avec Polyangéite (GPA / Wegener)</h3>
+      <p>Vascularite ANCA positive — Triade ORL + Pulmonaire + Rénale</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours9.html" class="index-card" style="--card-color:#e040fb;">
+      <div class="num">Cours 09</div>
+      <h3>Syndrome des Antiphospholipides (SAPL)</h3>
+      <p>Thrombophilie acquise auto-immune</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours10.html" class="index-card" style="--card-color:#ff5252;">
+      <div class="num">Cours 10</div>
+      <h3>Hypercalcémies</h3>
+      <p>Anomalie biologique fréquente à étiologies multiples</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours11.html" class="index-card" style="--card-color:#69f0ae;">
+      <div class="num">Cours 11</div>
+      <h3>Maladie Périodique (FMF)</h3>
+      <p>Fièvre Méditerranéenne Familiale — Maladie auto-inflammatoire</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours12.html" class="index-card" style="--card-color:#40c4ff;">
+      <div class="num">Cours 12</div>
+      <h3>Amyloses</h3>
+      <p>Dépôts de protéines en feuillets bêta plissés</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours13.html" class="index-card" style="--card-color:#ea80fc;">
+      <div class="num">Cours 13</div>
+      <h3>Cryoglobulinémies</h3>
+      <p>Immunoglobulines précipitant au froid</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours14.html" class="index-card" style="--card-color:#ff9800;">
+      <div class="num">Cours 14</div>
+      <h3>Maladie des Embolies de Cholestérol</h3>
+      <p>Complication de l'athérosclérose évoluée</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours15.html" class="index-card" style="--card-color:#76ff03;">
+      <div class="num">Cours 15</div>
+      <h3>GEPA (Churg-Strauss) & Polyangéite Microscopique</h3>
+      <p>Vascularites ANCA positives</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours16.html" class="index-card" style="--card-color:#18ffff;">
+      <div class="num">Cours 16</div>
+      <h3>Vascularites Systémiques — Généralités</h3>
+      <p>Classification de Chapel Hill</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a href="cours17.html" class="index-card" style="--card-color:#ff4081;">
+      <div class="num">Cours 17</div>
+      <h3>Sclérodermie Systémique</h3>
+      <p>Fibrose cutanée et viscérale auto-immune</p>
+      <span class="arrow">↗</span>
+    </a>
+    </div>
+  </div>
+  <footer>ECOS Médecine Interne · 17 cours · Préparation aux examens cliniques objectifs structurés</footer>
+</body>
+</html>
